@@ -69,16 +69,6 @@ havecmd mix && {
 	done < <(spkglist "${MIX_PACKAGE_LIST}")
 }
 
-GH_PACKAGE_LIST="${PACKAGE_DIR}/gh_extension_packages.txt"
-havecmd gh && {
-	GH_INSTALLED_PACKAGES="$(gh extension list | awk '{print $3}')"
-	while read -r gh_pkg; do
-		if ! grep -qx "${gh_pkg}" <<<"$GH_INSTALLED_PACKAGES"; then
-			gh extension install "https://github.com/${gh_pkg}"
-		fi
-	done < <(spkglist "${GH_PACKAGE_LIST}")
-}
-
 declare -rx OCAML_PACKAGE_LIST="${PACKAGE_DIR}/ocaml_packages.txt"
 havecmd opam && {
 	eval "$(opam env)"

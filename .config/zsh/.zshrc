@@ -51,22 +51,20 @@ linux*)
 	# in /etc/profile.d/flatpak.sh but that doesn't let me launch it from my terminal
 	export PATH="/var/lib/flatpak/exports/bin:${PATH}"
 	source "${ZDOTDIR}/linux.zsh"
+	# fzf
+	source_if_exists /usr/share/fzf/key-bindings.zsh
+	source_if_exists /usr/share/fzf/completion.zsh
+	# other plugins
+	source_if_exists /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+	source "${ZDOTDIR}/linux.zsh"
+	export ASDF_DATA_DIR="$HOME/.asdf"
+	export PATH="$ASDF_DATA_DIR/shims:$PATH"
 	function linux_updates() {
 		housekeeping-offline
 		rj
 		true
 	}
 	alias u=linux_updates
-
-	# weird ordering right now
-	#
-	# I set my ZDOTDIR in ~/.profile which gets configured on TTY launch before I start sway (my window manager)
-	# that sources ~/.config/zsh/.zshrc (this file)
-	#
-	# nix (home-manager switch) generates a zsh configuration at ~/.zshenv and ~/.zshrc
-	# which we are now sourcing here to get all the generated filepaths for completion/custom shell integration
-	source "$HOME/.zshenv"
-	source "$HOME/.zshrc"
 	;;
 mac*)
 	# Setup fzf
@@ -102,4 +100,4 @@ esac
 havecmd basher && eval "$(basher init - zsh)"
 true # prevent exit code of last cmd from showing up in prompt
 
-cat -n "$TODO_DIR/todo.txt" | boxes | chomp
+# cat -n "$TODO_DIR/todo.txt" | boxes | chomp

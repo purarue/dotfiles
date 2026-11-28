@@ -1,6 +1,7 @@
 # vim: ft=conf
 
 # os
+gammastep
 sway
 swaybg
 swaylock
@@ -8,7 +9,13 @@ pipewire
 pipewire-pulse
 polkit-kde-agent
 qt5-wayland
+rofi-lbonn-wayland-git
+wl-clipboard
+auto-cpufreq
 qt6-wayland
 wev
 wireplumber
 xorg-xwayland
+wlrctl
+wl-kbptr
+

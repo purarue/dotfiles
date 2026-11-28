@@ -12,7 +12,7 @@
 	],
 	"modules-center": [],
 	"modules-right": [
-		"custom/reminders",
+		// "custom/reminders",
 		"idle_inhibitor",
 		"custom/reminder-sink",
 		"custom/rss",
@@ -20,7 +20,7 @@
 		// "custom/todo",
 		// "custom/mail",
 		"network",
-		"custom/vpn",
+		// "custom/vpn",
 		"battery",
 		"clock",
 		"tray"
